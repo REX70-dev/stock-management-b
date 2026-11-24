@@ -1,0 +1,9 @@
+product_id,product_name,current_stock,reorder_level,safety_stock,supplier_lead_time_days,unit_price,lead_time_demand,predicted_7_day_demand,reorder_point,recommended_order,status
+P001,Student Ergonomic Backpack,18,45,20,5,2499,83.3,117.1,103.3,85,Critical
+P002,Scientific Calculator FX-991,28,50,15,4,1450,50.6,90.1,65.6,38,Restock
+P003,Premium Notebook Bundle (6-Pack),75,110,35,3,599,72.1,181.2,107.1,32,Restock
+P004,Student Laptop 14-inch,8,22,10,7,48999,62.4,62.4,72.4,64,Critical
+P005,Festive Gift Hamper Deluxe,14,35,15,6,3200,35.9,41.9,50.9,37,Critical
+P006,Wireless Noise-Canceling Headphones,32,40,15,4,6999,55.8,101.3,70.8,39,Restock
+P007,Smart Fitness Watch,55,30,10,5,4500,62.1,88.2,72.1,17,Restock
+P008,Desk Study Lamp (LED),60,25,10,3,1299,23.1,67.9,33.1,0,Healthy

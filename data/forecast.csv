@@ -1,0 +1,241 @@
+date,product_id,product_name,predicted_demand,range_low,range_high
+2026-09-01,P001,Student Ergonomic Backpack,15.5,12.0,19.0
+2026-09-02,P001,Student Ergonomic Backpack,14.8,11.3,18.3
+2026-09-03,P001,Student Ergonomic Backpack,14.7,11.2,18.2
+2026-09-04,P001,Student Ergonomic Backpack,18.9,15.4,22.4
+2026-09-05,P001,Student Ergonomic Backpack,19.4,15.9,22.9
+2026-09-06,P001,Student Ergonomic Backpack,20.1,16.6,23.6
+2026-09-07,P001,Student Ergonomic Backpack,13.7,10.2,17.2
+2026-09-08,P001,Student Ergonomic Backpack,14.4,10.9,17.9
+2026-09-09,P001,Student Ergonomic Backpack,15.8,12.3,19.3
+2026-09-10,P001,Student Ergonomic Backpack,15.9,12.4,19.4
+2026-09-11,P001,Student Ergonomic Backpack,18.4,14.9,21.9
+2026-09-12,P001,Student Ergonomic Backpack,19.4,15.9,22.9
+2026-09-13,P001,Student Ergonomic Backpack,20.2,16.7,23.7
+2026-09-14,P001,Student Ergonomic Backpack,14.0,10.5,17.5
+2026-09-15,P001,Student Ergonomic Backpack,15.3,11.8,18.8
+2026-09-16,P001,Student Ergonomic Backpack,15.8,12.3,19.3
+2026-09-17,P001,Student Ergonomic Backpack,15.7,12.2,19.2
+2026-09-18,P001,Student Ergonomic Backpack,18.2,14.7,21.7
+2026-09-19,P001,Student Ergonomic Backpack,18.9,15.4,22.4
+2026-09-20,P001,Student Ergonomic Backpack,19.3,15.8,22.8
+2026-09-21,P001,Student Ergonomic Backpack,13.4,9.9,16.9
+2026-09-22,P001,Student Ergonomic Backpack,14.7,11.2,18.2
+2026-09-23,P001,Student Ergonomic Backpack,14.7,11.2,18.2
+2026-09-24,P001,Student Ergonomic Backpack,15.0,11.5,18.5
+2026-09-25,P001,Student Ergonomic Backpack,17.3,13.8,20.8
+2026-09-26,P001,Student Ergonomic Backpack,18.4,14.9,21.9
+2026-09-27,P001,Student Ergonomic Backpack,19.4,15.9,22.9
+2026-09-28,P001,Student Ergonomic Backpack,13.8,10.3,17.3
+2026-09-29,P001,Student Ergonomic Backpack,15.0,11.5,18.5
+2026-09-30,P001,Student Ergonomic Backpack,15.5,12.0,19.0
+2026-09-01,P002,Scientific Calculator FX-991,11.8,8.5,15.1
+2026-09-02,P002,Scientific Calculator FX-991,12.0,8.7,15.3
+2026-09-03,P002,Scientific Calculator FX-991,11.9,8.6,15.2
+2026-09-04,P002,Scientific Calculator FX-991,14.9,11.6,18.2
+2026-09-05,P002,Scientific Calculator FX-991,14.5,11.2,17.8
+2026-09-06,P002,Scientific Calculator FX-991,13.6,10.3,16.9
+2026-09-07,P002,Scientific Calculator FX-991,11.4,8.1,14.7
+2026-09-08,P002,Scientific Calculator FX-991,11.5,8.2,14.8
+2026-09-09,P002,Scientific Calculator FX-991,11.9,8.6,15.2
+2026-09-10,P002,Scientific Calculator FX-991,12.1,8.8,15.4
+2026-09-11,P002,Scientific Calculator FX-991,14.9,11.6,18.2
+2026-09-12,P002,Scientific Calculator FX-991,14.3,11.0,17.6
+2026-09-13,P002,Scientific Calculator FX-991,14.3,11.0,17.6
+2026-09-14,P002,Scientific Calculator FX-991,11.0,7.7,14.3
+2026-09-15,P002,Scientific Calculator FX-991,11.5,8.2,14.8
+2026-09-16,P002,Scientific Calculator FX-991,12.0,8.7,15.3
+2026-09-17,P002,Scientific Calculator FX-991,12.4,9.1,15.7
+2026-09-18,P002,Scientific Calculator FX-991,15.1,11.8,18.4
+2026-09-19,P002,Scientific Calculator FX-991,14.0,10.7,17.3
+2026-09-20,P002,Scientific Calculator FX-991,13.6,10.3,16.9
+2026-09-21,P002,Scientific Calculator FX-991,11.2,7.9,14.5
+2026-09-22,P002,Scientific Calculator FX-991,11.5,8.2,14.8
+2026-09-23,P002,Scientific Calculator FX-991,11.8,8.5,15.1
+2026-09-24,P002,Scientific Calculator FX-991,12.3,9.0,15.6
+2026-09-25,P002,Scientific Calculator FX-991,14.5,11.2,17.8
+2026-09-26,P002,Scientific Calculator FX-991,13.3,10.0,16.6
+2026-09-27,P002,Scientific Calculator FX-991,13.7,10.4,17.0
+2026-09-28,P002,Scientific Calculator FX-991,13.1,9.8,16.4
+2026-09-29,P002,Scientific Calculator FX-991,13.9,10.6,17.2
+2026-09-30,P002,Scientific Calculator FX-991,14.0,10.7,17.3
+2026-09-01,P003,Premium Notebook Bundle (6-Pack),26.7,21.3,32.1
+2026-09-02,P003,Premium Notebook Bundle (6-Pack),23.0,17.6,28.4
+2026-09-03,P003,Premium Notebook Bundle (6-Pack),22.4,17.0,27.8
+2026-09-04,P003,Premium Notebook Bundle (6-Pack),29.0,23.6,34.4
+2026-09-05,P003,Premium Notebook Bundle (6-Pack),28.2,22.8,33.6
+2026-09-06,P003,Premium Notebook Bundle (6-Pack),28.5,23.1,33.9
+2026-09-07,P003,Premium Notebook Bundle (6-Pack),23.4,18.0,28.8
+2026-09-08,P003,Premium Notebook Bundle (6-Pack),23.2,17.8,28.6
+2026-09-09,P003,Premium Notebook Bundle (6-Pack),23.2,17.8,28.6
+2026-09-10,P003,Premium Notebook Bundle (6-Pack),23.0,17.6,28.4
+2026-09-11,P003,Premium Notebook Bundle (6-Pack),28.9,23.5,34.3
+2026-09-12,P003,Premium Notebook Bundle (6-Pack),28.8,23.4,34.2
+2026-09-13,P003,Premium Notebook Bundle (6-Pack),28.7,23.3,34.1
+2026-09-14,P003,Premium Notebook Bundle (6-Pack),23.4,18.0,28.8
+2026-09-15,P003,Premium Notebook Bundle (6-Pack),22.6,17.2,28.0
+2026-09-16,P003,Premium Notebook Bundle (6-Pack),22.6,17.2,28.0
+2026-09-17,P003,Premium Notebook Bundle (6-Pack),23.3,17.9,28.7
+2026-09-18,P003,Premium Notebook Bundle (6-Pack),28.5,23.1,33.9
+2026-09-19,P003,Premium Notebook Bundle (6-Pack),28.5,23.1,33.9
+2026-09-20,P003,Premium Notebook Bundle (6-Pack),28.6,23.2,34.0
+2026-09-21,P003,Premium Notebook Bundle (6-Pack),24.2,18.8,29.6
+2026-09-22,P003,Premium Notebook Bundle (6-Pack),23.5,18.1,28.9
+2026-09-23,P003,Premium Notebook Bundle (6-Pack),23.0,17.6,28.4
+2026-09-24,P003,Premium Notebook Bundle (6-Pack),23.7,18.3,29.1
+2026-09-25,P003,Premium Notebook Bundle (6-Pack),28.7,23.3,34.1
+2026-09-26,P003,Premium Notebook Bundle (6-Pack),28.7,23.3,34.1
+2026-09-27,P003,Premium Notebook Bundle (6-Pack),29.0,23.6,34.4
+2026-09-28,P003,Premium Notebook Bundle (6-Pack),21.3,15.9,26.7
+2026-09-29,P003,Premium Notebook Bundle (6-Pack),21.0,15.6,26.4
+2026-09-30,P003,Premium Notebook Bundle (6-Pack),21.2,15.8,26.6
+2026-09-01,P004,Student Laptop 14-inch,8.1,5.7,10.5
+2026-09-02,P004,Student Laptop 14-inch,8.1,5.7,10.5
+2026-09-03,P004,Student Laptop 14-inch,8.4,6.0,10.8
+2026-09-04,P004,Student Laptop 14-inch,10.5,8.1,12.9
+2026-09-05,P004,Student Laptop 14-inch,10.0,7.6,12.4
+2026-09-06,P004,Student Laptop 14-inch,9.5,7.1,11.9
+2026-09-07,P004,Student Laptop 14-inch,7.8,5.4,10.2
+2026-09-08,P004,Student Laptop 14-inch,8.0,5.6,10.4
+2026-09-09,P004,Student Laptop 14-inch,8.2,5.8,10.6
+2026-09-10,P004,Student Laptop 14-inch,8.4,6.0,10.8
+2026-09-11,P004,Student Laptop 14-inch,9.1,6.7,11.5
+2026-09-12,P004,Student Laptop 14-inch,8.6,6.2,11.0
+2026-09-13,P004,Student Laptop 14-inch,8.9,6.5,11.3
+2026-09-14,P004,Student Laptop 14-inch,7.1,4.7,9.5
+2026-09-15,P004,Student Laptop 14-inch,7.0,4.6,9.4
+2026-09-16,P004,Student Laptop 14-inch,6.5,4.1,8.9
+2026-09-17,P004,Student Laptop 14-inch,6.8,4.4,9.2
+2026-09-18,P004,Student Laptop 14-inch,8.7,6.3,11.1
+2026-09-19,P004,Student Laptop 14-inch,8.4,6.0,10.8
+2026-09-20,P004,Student Laptop 14-inch,8.9,6.5,11.3
+2026-09-21,P004,Student Laptop 14-inch,7.5,5.1,9.9
+2026-09-22,P004,Student Laptop 14-inch,7.7,5.3,10.1
+2026-09-23,P004,Student Laptop 14-inch,8.1,5.7,10.5
+2026-09-24,P004,Student Laptop 14-inch,7.8,5.4,10.2
+2026-09-25,P004,Student Laptop 14-inch,9.3,6.9,11.7
+2026-09-26,P004,Student Laptop 14-inch,8.8,6.4,11.2
+2026-09-27,P004,Student Laptop 14-inch,9.0,6.6,11.4
+2026-09-28,P004,Student Laptop 14-inch,7.5,5.1,9.9
+2026-09-29,P004,Student Laptop 14-inch,7.6,5.2,10.0
+2026-09-30,P004,Student Laptop 14-inch,7.8,5.4,10.2
+2026-09-01,P005,Festive Gift Hamper Deluxe,4.4,2.1,6.7
+2026-09-02,P005,Festive Gift Hamper Deluxe,5.4,3.1,7.7
+2026-09-03,P005,Festive Gift Hamper Deluxe,5.5,3.2,7.8
+2026-09-04,P005,Festive Gift Hamper Deluxe,7.0,4.7,9.3
+2026-09-05,P005,Festive Gift Hamper Deluxe,6.7,4.4,9.0
+2026-09-06,P005,Festive Gift Hamper Deluxe,6.9,4.6,9.2
+2026-09-07,P005,Festive Gift Hamper Deluxe,6.0,3.7,8.3
+2026-09-08,P005,Festive Gift Hamper Deluxe,5.5,3.2,7.8
+2026-09-09,P005,Festive Gift Hamper Deluxe,5.6,3.3,7.9
+2026-09-10,P005,Festive Gift Hamper Deluxe,5.6,3.3,7.9
+2026-09-11,P005,Festive Gift Hamper Deluxe,7.5,5.2,9.8
+2026-09-12,P005,Festive Gift Hamper Deluxe,7.0,4.7,9.3
+2026-09-13,P005,Festive Gift Hamper Deluxe,6.7,4.4,9.0
+2026-09-14,P005,Festive Gift Hamper Deluxe,6.2,3.9,8.5
+2026-09-15,P005,Festive Gift Hamper Deluxe,5.7,3.4,8.0
+2026-09-16,P005,Festive Gift Hamper Deluxe,5.2,2.9,7.5
+2026-09-17,P005,Festive Gift Hamper Deluxe,5.5,3.2,7.8
+2026-09-18,P005,Festive Gift Hamper Deluxe,7.7,5.4,10.0
+2026-09-19,P005,Festive Gift Hamper Deluxe,7.1,4.8,9.4
+2026-09-20,P005,Festive Gift Hamper Deluxe,7.7,5.4,10.0
+2026-09-21,P005,Festive Gift Hamper Deluxe,6.1,3.8,8.4
+2026-09-22,P005,Festive Gift Hamper Deluxe,5.2,2.9,7.5
+2026-09-23,P005,Festive Gift Hamper Deluxe,5.7,3.4,8.0
+2026-09-24,P005,Festive Gift Hamper Deluxe,6.2,3.9,8.5
+2026-09-25,P005,Festive Gift Hamper Deluxe,8.0,5.7,10.3
+2026-09-26,P005,Festive Gift Hamper Deluxe,7.5,5.2,9.8
+2026-09-27,P005,Festive Gift Hamper Deluxe,8.3,6.0,10.6
+2026-09-28,P005,Festive Gift Hamper Deluxe,7.1,4.8,9.4
+2026-09-29,P005,Festive Gift Hamper Deluxe,6.3,4.0,8.6
+2026-09-30,P005,Festive Gift Hamper Deluxe,7.1,4.8,9.4
+2026-09-01,P006,Wireless Noise-Canceling Headphones,14.1,11.5,16.7
+2026-09-02,P006,Wireless Noise-Canceling Headphones,12.8,10.2,15.4
+2026-09-03,P006,Wireless Noise-Canceling Headphones,13.7,11.1,16.3
+2026-09-04,P006,Wireless Noise-Canceling Headphones,15.2,12.6,17.8
+2026-09-05,P006,Wireless Noise-Canceling Headphones,15.4,12.8,18.0
+2026-09-06,P006,Wireless Noise-Canceling Headphones,15.8,13.2,18.4
+2026-09-07,P006,Wireless Noise-Canceling Headphones,14.3,11.7,16.9
+2026-09-08,P006,Wireless Noise-Canceling Headphones,14.0,11.4,16.6
+2026-09-09,P006,Wireless Noise-Canceling Headphones,14.2,11.6,16.8
+2026-09-10,P006,Wireless Noise-Canceling Headphones,14.1,11.5,16.7
+2026-09-11,P006,Wireless Noise-Canceling Headphones,15.1,12.5,17.7
+2026-09-12,P006,Wireless Noise-Canceling Headphones,15.2,12.6,17.8
+2026-09-13,P006,Wireless Noise-Canceling Headphones,16.0,13.4,18.6
+2026-09-14,P006,Wireless Noise-Canceling Headphones,14.0,11.4,16.6
+2026-09-15,P006,Wireless Noise-Canceling Headphones,14.2,11.6,16.8
+2026-09-16,P006,Wireless Noise-Canceling Headphones,14.2,11.6,16.8
+2026-09-17,P006,Wireless Noise-Canceling Headphones,14.2,11.6,16.8
+2026-09-18,P006,Wireless Noise-Canceling Headphones,15.8,13.2,18.4
+2026-09-19,P006,Wireless Noise-Canceling Headphones,15.6,13.0,18.2
+2026-09-20,P006,Wireless Noise-Canceling Headphones,16.3,13.7,18.9
+2026-09-21,P006,Wireless Noise-Canceling Headphones,14.1,11.5,16.7
+2026-09-22,P006,Wireless Noise-Canceling Headphones,14.1,11.5,16.7
+2026-09-23,P006,Wireless Noise-Canceling Headphones,14.0,11.4,16.6
+2026-09-24,P006,Wireless Noise-Canceling Headphones,14.0,11.4,16.6
+2026-09-25,P006,Wireless Noise-Canceling Headphones,16.9,14.3,19.5
+2026-09-26,P006,Wireless Noise-Canceling Headphones,16.0,13.4,18.6
+2026-09-27,P006,Wireless Noise-Canceling Headphones,16.1,13.5,18.7
+2026-09-28,P006,Wireless Noise-Canceling Headphones,14.2,11.6,16.8
+2026-09-29,P006,Wireless Noise-Canceling Headphones,15.7,13.1,18.3
+2026-09-30,P006,Wireless Noise-Canceling Headphones,15.8,13.2,18.4
+2026-09-01,P007,Smart Fitness Watch,11.1,8.7,13.5
+2026-09-02,P007,Smart Fitness Watch,10.1,7.7,12.5
+2026-09-03,P007,Smart Fitness Watch,10.5,8.1,12.9
+2026-09-04,P007,Smart Fitness Watch,15.2,12.8,17.6
+2026-09-05,P007,Smart Fitness Watch,15.2,12.8,17.6
+2026-09-06,P007,Smart Fitness Watch,15.4,13.0,17.8
+2026-09-07,P007,Smart Fitness Watch,10.7,8.3,13.1
+2026-09-08,P007,Smart Fitness Watch,11.6,9.2,14.0
+2026-09-09,P007,Smart Fitness Watch,10.6,8.2,13.0
+2026-09-10,P007,Smart Fitness Watch,11.1,8.7,13.5
+2026-09-11,P007,Smart Fitness Watch,15.5,13.1,17.9
+2026-09-12,P007,Smart Fitness Watch,15.1,12.7,17.5
+2026-09-13,P007,Smart Fitness Watch,14.9,12.5,17.3
+2026-09-14,P007,Smart Fitness Watch,11.4,9.0,13.8
+2026-09-15,P007,Smart Fitness Watch,11.2,8.8,13.6
+2026-09-16,P007,Smart Fitness Watch,10.6,8.2,13.0
+2026-09-17,P007,Smart Fitness Watch,11.1,8.7,13.5
+2026-09-18,P007,Smart Fitness Watch,13.9,11.5,16.3
+2026-09-19,P007,Smart Fitness Watch,13.8,11.4,16.2
+2026-09-20,P007,Smart Fitness Watch,14.1,11.7,16.5
+2026-09-21,P007,Smart Fitness Watch,11.6,9.2,14.0
+2026-09-22,P007,Smart Fitness Watch,11.2,8.8,13.6
+2026-09-23,P007,Smart Fitness Watch,10.5,8.1,12.9
+2026-09-24,P007,Smart Fitness Watch,10.7,8.3,13.1
+2026-09-25,P007,Smart Fitness Watch,14.0,11.6,16.4
+2026-09-26,P007,Smart Fitness Watch,14.6,12.2,17.0
+2026-09-27,P007,Smart Fitness Watch,15.0,12.6,17.4
+2026-09-28,P007,Smart Fitness Watch,11.4,9.0,13.8
+2026-09-29,P007,Smart Fitness Watch,12.0,9.6,14.4
+2026-09-30,P007,Smart Fitness Watch,12.3,9.9,14.7
+2026-09-01,P008,Desk Study Lamp (LED),7.5,4.8,10.2
+2026-09-02,P008,Desk Study Lamp (LED),7.8,5.1,10.5
+2026-09-03,P008,Desk Study Lamp (LED),7.8,5.1,10.5
+2026-09-04,P008,Desk Study Lamp (LED),12.2,9.5,14.9
+2026-09-05,P008,Desk Study Lamp (LED),11.7,9.0,14.4
+2026-09-06,P008,Desk Study Lamp (LED),11.5,8.8,14.2
+2026-09-07,P008,Desk Study Lamp (LED),9.4,6.7,12.1
+2026-09-08,P008,Desk Study Lamp (LED),9.5,6.8,12.2
+2026-09-09,P008,Desk Study Lamp (LED),9.8,7.1,12.5
+2026-09-10,P008,Desk Study Lamp (LED),9.9,7.2,12.6
+2026-09-11,P008,Desk Study Lamp (LED),10.7,8.0,13.4
+2026-09-12,P008,Desk Study Lamp (LED),11.7,9.0,14.4
+2026-09-13,P008,Desk Study Lamp (LED),11.3,8.6,14.0
+2026-09-14,P008,Desk Study Lamp (LED),8.8,6.1,11.5
+2026-09-15,P008,Desk Study Lamp (LED),8.9,6.2,11.6
+2026-09-16,P008,Desk Study Lamp (LED),8.8,6.1,11.5
+2026-09-17,P008,Desk Study Lamp (LED),8.9,6.2,11.6
+2026-09-18,P008,Desk Study Lamp (LED),12.1,9.4,14.8
+2026-09-19,P008,Desk Study Lamp (LED),11.7,9.0,14.4
+2026-09-20,P008,Desk Study Lamp (LED),11.4,8.7,14.1
+2026-09-21,P008,Desk Study Lamp (LED),9.1,6.4,11.8
+2026-09-22,P008,Desk Study Lamp (LED),9.5,6.8,12.2
+2026-09-23,P008,Desk Study Lamp (LED),10.3,7.6,13.0
+2026-09-24,P008,Desk Study Lamp (LED),10.8,8.1,13.5
+2026-09-25,P008,Desk Study Lamp (LED),11.1,8.4,13.8
+2026-09-26,P008,Desk Study Lamp (LED),11.4,8.7,14.1
+2026-09-27,P008,Desk Study Lamp (LED),11.1,8.4,13.8
+2026-09-28,P008,Desk Study Lamp (LED),10.8,8.1,13.5
+2026-09-29,P008,Desk Study Lamp (LED),10.9,8.2,13.6
+2026-09-30,P008,Desk Study Lamp (LED),11.0,8.3,13.7

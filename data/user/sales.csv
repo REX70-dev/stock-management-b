@@ -1,0 +1,61 @@
+date,product_id,product_name,quantity_sold,unit_price
+2026-01-01,P001,Avocado Sourdough Toast,8,0.0
+2026-01-02,P001,Avocado Sourdough Toast,7,0.0
+2026-01-03,P001,Avocado Sourdough Toast,14,0.0
+2026-01-04,P001,Avocado Sourdough Toast,16,0.0
+2026-01-05,P001,Avocado Sourdough Toast,6,0.0
+2026-01-06,P001,Avocado Sourdough Toast,7,0.0
+2026-01-07,P001,Avocado Sourdough Toast,9,0.0
+2026-01-08,P001,Avocado Sourdough Toast,8,0.0
+2026-01-09,P001,Avocado Sourdough Toast,12,0.0
+2026-01-10,P001,Avocado Sourdough Toast,18,0.0
+2026-01-11,P001,Avocado Sourdough Toast,15,0.0
+2026-01-12,P001,Avocado Sourdough Toast,7,0.0
+2026-01-13,P001,Avocado Sourdough Toast,8,0.0
+2026-01-14,P001,Avocado Sourdough Toast,9,0.0
+2026-01-15,P001,Avocado Sourdough Toast,10,0.0
+2026-01-16,P001,Avocado Sourdough Toast,13,0.0
+2026-01-17,P001,Avocado Sourdough Toast,19,0.0
+2026-01-18,P001,Avocado Sourdough Toast,17,0.0
+2026-01-19,P001,Avocado Sourdough Toast,6,0.0
+2026-01-20,P001,Avocado Sourdough Toast,8,0.0
+2026-01-01,P002,Matcha Latte,6,0.0
+2026-01-02,P002,Matcha Latte,9,0.0
+2026-01-03,P002,Matcha Latte,11,0.0
+2026-01-04,P002,Matcha Latte,14,0.0
+2026-01-05,P002,Matcha Latte,5,0.0
+2026-01-06,P002,Matcha Latte,7,0.0
+2026-01-07,P002,Matcha Latte,8,0.0
+2026-01-08,P002,Matcha Latte,7,0.0
+2026-01-09,P002,Matcha Latte,9,0.0
+2026-01-10,P002,Matcha Latte,15,0.0
+2026-01-11,P002,Matcha Latte,12,0.0
+2026-01-12,P002,Matcha Latte,6,0.0
+2026-01-13,P002,Matcha Latte,6,0.0
+2026-01-14,P002,Matcha Latte,8,0.0
+2026-01-15,P002,Matcha Latte,7,0.0
+2026-01-16,P002,Matcha Latte,10,0.0
+2026-01-17,P002,Matcha Latte,16,0.0
+2026-01-18,P002,Matcha Latte,13,0.0
+2026-01-19,P002,Matcha Latte,5,0.0
+2026-01-20,P002,Matcha Latte,7,0.0
+2026-01-01,P003,Nitro Cold Brew,12,0.0
+2026-01-02,P003,Nitro Cold Brew,15,0.0
+2026-01-03,P003,Nitro Cold Brew,18,0.0
+2026-01-04,P003,Nitro Cold Brew,20,0.0
+2026-01-05,P003,Nitro Cold Brew,10,0.0
+2026-01-06,P003,Nitro Cold Brew,11,0.0
+2026-01-07,P003,Nitro Cold Brew,13,0.0
+2026-01-08,P003,Nitro Cold Brew,14,0.0
+2026-01-09,P003,Nitro Cold Brew,16,0.0
+2026-01-10,P003,Nitro Cold Brew,22,0.0
+2026-01-11,P003,Nitro Cold Brew,19,0.0
+2026-01-12,P003,Nitro Cold Brew,11,0.0
+2026-01-13,P003,Nitro Cold Brew,12,0.0
+2026-01-14,P003,Nitro Cold Brew,13,0.0
+2026-01-15,P003,Nitro Cold Brew,14,0.0
+2026-01-16,P003,Nitro Cold Brew,17,0.0
+2026-01-17,P003,Nitro Cold Brew,24,0.0
+2026-01-18,P003,Nitro Cold Brew,21,0.0
+2026-01-19,P003,Nitro Cold Brew,10,0.0
+2026-01-20,P003,Nitro Cold Brew,12,0.0

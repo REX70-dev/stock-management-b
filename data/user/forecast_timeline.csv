@@ -1,0 +1,151 @@
+date,product_id,product_name,actual_demand,predicted_demand,range_low,range_high,is_future
+2026-01-01,P001,Avocado Sourdough Toast,8.0,8,5,11,False
+2026-01-02,P001,Avocado Sourdough Toast,7.0,7,4,10,False
+2026-01-03,P001,Avocado Sourdough Toast,14.0,14,11,17,False
+2026-01-04,P001,Avocado Sourdough Toast,16.0,16,13,19,False
+2026-01-05,P001,Avocado Sourdough Toast,6.0,6,3,9,False
+2026-01-06,P001,Avocado Sourdough Toast,7.0,7,4,10,False
+2026-01-07,P001,Avocado Sourdough Toast,9.0,9,6,12,False
+2026-01-08,P001,Avocado Sourdough Toast,8.0,8,5,11,False
+2026-01-09,P001,Avocado Sourdough Toast,12.0,12,9,15,False
+2026-01-10,P001,Avocado Sourdough Toast,18.0,18,15,21,False
+2026-01-11,P001,Avocado Sourdough Toast,15.0,15,12,18,False
+2026-01-12,P001,Avocado Sourdough Toast,7.0,7,4,10,False
+2026-01-13,P001,Avocado Sourdough Toast,8.0,8,5,11,False
+2026-01-14,P001,Avocado Sourdough Toast,9.0,9,6,12,False
+2026-01-15,P001,Avocado Sourdough Toast,10.0,10,7,13,False
+2026-01-16,P001,Avocado Sourdough Toast,13.0,13,10,16,False
+2026-01-17,P001,Avocado Sourdough Toast,19.0,19,16,22,False
+2026-01-18,P001,Avocado Sourdough Toast,17.0,17,14,20,False
+2026-01-19,P001,Avocado Sourdough Toast,6.0,6,3,9,False
+2026-01-20,P001,Avocado Sourdough Toast,8.0,8,5,11,False
+2026-01-21,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-22,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-23,P001,Avocado Sourdough Toast,,14,11,17,True
+2026-01-24,P001,Avocado Sourdough Toast,,18,15,21,True
+2026-01-25,P001,Avocado Sourdough Toast,,16,13,19,True
+2026-01-26,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-27,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-28,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-29,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-30,P001,Avocado Sourdough Toast,,15,12,18,True
+2026-01-31,P001,Avocado Sourdough Toast,,18,15,21,True
+2026-02-01,P001,Avocado Sourdough Toast,,16,13,19,True
+2026-02-02,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-02-03,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-04,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-05,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-06,P001,Avocado Sourdough Toast,,14,11,17,True
+2026-02-07,P001,Avocado Sourdough Toast,,17,14,20,True
+2026-02-08,P001,Avocado Sourdough Toast,,16,13,19,True
+2026-02-09,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-02-10,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-11,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-12,P001,Avocado Sourdough Toast,,9,6,12,True
+2026-02-13,P001,Avocado Sourdough Toast,,14,11,17,True
+2026-02-14,P001,Avocado Sourdough Toast,,17,14,20,True
+2026-02-15,P001,Avocado Sourdough Toast,,16,13,19,True
+2026-02-16,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-02-17,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-02-18,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-02-19,P001,Avocado Sourdough Toast,,10,7,13,True
+2026-01-01,P002,Matcha Latte,6.0,6,4,8,False
+2026-01-02,P002,Matcha Latte,9.0,9,7,11,False
+2026-01-03,P002,Matcha Latte,11.0,11,9,13,False
+2026-01-04,P002,Matcha Latte,14.0,14,12,16,False
+2026-01-05,P002,Matcha Latte,5.0,5,3,7,False
+2026-01-06,P002,Matcha Latte,7.0,7,5,9,False
+2026-01-07,P002,Matcha Latte,8.0,8,6,10,False
+2026-01-08,P002,Matcha Latte,7.0,7,5,9,False
+2026-01-09,P002,Matcha Latte,9.0,9,7,11,False
+2026-01-10,P002,Matcha Latte,15.0,15,13,17,False
+2026-01-11,P002,Matcha Latte,12.0,12,10,14,False
+2026-01-12,P002,Matcha Latte,6.0,6,4,8,False
+2026-01-13,P002,Matcha Latte,6.0,6,4,8,False
+2026-01-14,P002,Matcha Latte,8.0,8,6,10,False
+2026-01-15,P002,Matcha Latte,7.0,7,5,9,False
+2026-01-16,P002,Matcha Latte,10.0,10,8,12,False
+2026-01-17,P002,Matcha Latte,16.0,16,14,18,False
+2026-01-18,P002,Matcha Latte,13.0,13,11,15,False
+2026-01-19,P002,Matcha Latte,5.0,5,3,7,False
+2026-01-20,P002,Matcha Latte,7.0,7,5,9,False
+2026-01-21,P002,Matcha Latte,,8,6,10,True
+2026-01-22,P002,Matcha Latte,,8,6,10,True
+2026-01-23,P002,Matcha Latte,,10,8,12,True
+2026-01-24,P002,Matcha Latte,,14,12,16,True
+2026-01-25,P002,Matcha Latte,,13,11,15,True
+2026-01-26,P002,Matcha Latte,,8,6,10,True
+2026-01-27,P002,Matcha Latte,,8,6,10,True
+2026-01-28,P002,Matcha Latte,,8,6,10,True
+2026-01-29,P002,Matcha Latte,,8,6,10,True
+2026-01-30,P002,Matcha Latte,,10,8,12,True
+2026-01-31,P002,Matcha Latte,,14,12,16,True
+2026-02-01,P002,Matcha Latte,,13,11,15,True
+2026-02-02,P002,Matcha Latte,,8,6,10,True
+2026-02-03,P002,Matcha Latte,,8,6,10,True
+2026-02-04,P002,Matcha Latte,,8,6,10,True
+2026-02-05,P002,Matcha Latte,,8,6,10,True
+2026-02-06,P002,Matcha Latte,,10,8,12,True
+2026-02-07,P002,Matcha Latte,,14,12,16,True
+2026-02-08,P002,Matcha Latte,,13,11,15,True
+2026-02-09,P002,Matcha Latte,,8,6,10,True
+2026-02-10,P002,Matcha Latte,,8,6,10,True
+2026-02-11,P002,Matcha Latte,,8,6,10,True
+2026-02-12,P002,Matcha Latte,,8,6,10,True
+2026-02-13,P002,Matcha Latte,,9,7,11,True
+2026-02-14,P002,Matcha Latte,,14,12,16,True
+2026-02-15,P002,Matcha Latte,,13,11,15,True
+2026-02-16,P002,Matcha Latte,,8,6,10,True
+2026-02-17,P002,Matcha Latte,,8,6,10,True
+2026-02-18,P002,Matcha Latte,,8,6,10,True
+2026-02-19,P002,Matcha Latte,,8,6,10,True
+2026-01-01,P003,Nitro Cold Brew,12.0,12,10,14,False
+2026-01-02,P003,Nitro Cold Brew,15.0,15,13,17,False
+2026-01-03,P003,Nitro Cold Brew,18.0,18,16,20,False
+2026-01-04,P003,Nitro Cold Brew,20.0,20,18,22,False
+2026-01-05,P003,Nitro Cold Brew,10.0,10,8,12,False
+2026-01-06,P003,Nitro Cold Brew,11.0,11,9,13,False
+2026-01-07,P003,Nitro Cold Brew,13.0,13,11,15,False
+2026-01-08,P003,Nitro Cold Brew,14.0,14,12,16,False
+2026-01-09,P003,Nitro Cold Brew,16.0,16,14,18,False
+2026-01-10,P003,Nitro Cold Brew,22.0,22,20,24,False
+2026-01-11,P003,Nitro Cold Brew,19.0,19,17,21,False
+2026-01-12,P003,Nitro Cold Brew,11.0,11,9,13,False
+2026-01-13,P003,Nitro Cold Brew,12.0,12,10,14,False
+2026-01-14,P003,Nitro Cold Brew,13.0,13,11,15,False
+2026-01-15,P003,Nitro Cold Brew,14.0,14,12,16,False
+2026-01-16,P003,Nitro Cold Brew,17.0,17,15,19,False
+2026-01-17,P003,Nitro Cold Brew,24.0,24,22,26,False
+2026-01-18,P003,Nitro Cold Brew,21.0,21,19,23,False
+2026-01-19,P003,Nitro Cold Brew,10.0,10,8,12,False
+2026-01-20,P003,Nitro Cold Brew,12.0,12,10,14,False
+2026-01-21,P003,Nitro Cold Brew,,14,12,16,True
+2026-01-22,P003,Nitro Cold Brew,,15,13,17,True
+2026-01-23,P003,Nitro Cold Brew,,18,16,20,True
+2026-01-24,P003,Nitro Cold Brew,,22,20,24,True
+2026-01-25,P003,Nitro Cold Brew,,21,19,23,True
+2026-01-26,P003,Nitro Cold Brew,,14,12,16,True
+2026-01-27,P003,Nitro Cold Brew,,14,12,16,True
+2026-01-28,P003,Nitro Cold Brew,,15,13,17,True
+2026-01-29,P003,Nitro Cold Brew,,15,13,17,True
+2026-01-30,P003,Nitro Cold Brew,,19,17,21,True
+2026-01-31,P003,Nitro Cold Brew,,22,20,24,True
+2026-02-01,P003,Nitro Cold Brew,,21,19,23,True
+2026-02-02,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-03,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-04,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-05,P003,Nitro Cold Brew,,15,13,17,True
+2026-02-06,P003,Nitro Cold Brew,,19,17,21,True
+2026-02-07,P003,Nitro Cold Brew,,22,20,24,True
+2026-02-08,P003,Nitro Cold Brew,,21,19,23,True
+2026-02-09,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-10,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-11,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-12,P003,Nitro Cold Brew,,15,13,17,True
+2026-02-13,P003,Nitro Cold Brew,,19,17,21,True
+2026-02-14,P003,Nitro Cold Brew,,22,20,24,True
+2026-02-15,P003,Nitro Cold Brew,,20,18,22,True
+2026-02-16,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-17,P003,Nitro Cold Brew,,14,12,16,True
+2026-02-18,P003,Nitro Cold Brew,,15,13,17,True
+2026-02-19,P003,Nitro Cold Brew,,15,13,17,True

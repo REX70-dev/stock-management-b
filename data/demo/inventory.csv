@@ -1,0 +1,9 @@
+product_id,product_name,current_stock,reorder_level,safety_stock,supplier_lead_time_days,unit_price
+P001,Student Ergonomic Backpack,18,45,20,5,2499
+P002,Scientific Calculator FX-991,28,50,15,4,1450
+P003,Premium Notebook Bundle (6-Pack),75,110,35,3,599
+P004,Student Laptop 14-inch,8,22,10,7,48999
+P005,Festive Gift Hamper Deluxe,14,35,15,6,3200
+P006,Wireless Noise-Canceling Headphones,32,40,15,4,6999
+P007,Smart Fitness Watch,55,30,10,5,4500
+P008,Desk Study Lamp (LED),60,25,10,3,1299

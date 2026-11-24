@@ -1,0 +1,4 @@
+product_id,product_name,category,current_stock,safety_stock,supplier_lead_time_days,unit_price,unit_cost,lead_time_demand,predicted_7_day_demand,reorder_point,recommended_order,status
+P001,Avocado Sourdough Toast,Retail,108,33,7,149.0,96.85,88,88,121,13,Restock
+P002,Matcha Latte,Retail,90,27,7,149.0,96.85,69,69,96,6,Restock
+P003,Nitro Cold Brew,Retail,152,46,7,149.0,96.85,118,118,164,12,Restock

@@ -1,0 +1,4 @@
+product_id,product_name,mae,rmse,std_error,accuracy,mape
+P001,Avocado Sourdough Toast,2.3,2.72,2.09,95.8,21.2
+P002,Matcha Latte,1.29,1.83,1.31,97.2,14.2
+P003,Nitro Cold Brew,2.0,2.58,1.86,97.4,13.2

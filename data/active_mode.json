@@ -1,0 +1,7 @@
+{
+  "mode": "demo",
+  "store_name": "Demo Store (Seasonal Retail)",
+  "num_products": 8,
+  "date_range": "2024-01-01 to 2026-02-28",
+  "is_demo": true
+}

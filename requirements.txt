@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+statsmodels
+joblib
+fastapi
+python-multipart
+uvicorn
+greenlet<3.2
+SQLAlchemy
+psycopg[binary]
+python-dotenv
