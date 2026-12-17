@@ -1,3 +1,5 @@
+import csv
+import csv
 import io
 import re
 import datetime
@@ -21,15 +23,126 @@ except ImportError:
 
 
 def _read_csv_with_fallback(file_bytes: bytes) -> pd.DataFrame:
-    """Read CSV attempting standard UTF-8 first, then common POS export encodings."""
-    encodings = ["utf-8", "utf-8-sig", "latin1", "cp1252", "iso-8859-1"]
-    for enc in encodings:
+    """Read comma, semicolon, tab, or pipe-delimited POS exports safely."""
+    if not file_bytes:
+        raise ValueError("The uploaded CSV is empty.")
+
+    encodings = ["utf-8-sig", "utf-16", "cp1252", "latin1"]
+    last_error = None
+    for encoding in encodings:
         try:
-            return pd.read_csv(io.BytesIO(file_bytes), encoding=enc)
-        except (UnicodeDecodeError, Exception):
+            sample = file_bytes[:65536].decode(encoding)
+            try:
+                delimiter = csv.Sniffer().sniff(sample, delimiters=",;\t|").delimiter
+            except csv.Error:
+                delimiter = max(",;\t|", key=lambda char: sample.splitlines()[0].count(char))
+            frame = pd.read_csv(
+                io.BytesIO(file_bytes),
+                encoding=encoding,
+                sep=delimiter,
+                engine="python",
+                on_bad_lines="error",
+            )
+            frame.columns = [str(column).replace("\ufeff", "").strip() for column in frame.columns]
+            if frame.empty or len(frame.columns) < 2:
+                raise ValueError("Could not identify a header and data columns. Check the delimiter and header row.")
+            if len(set(frame.columns)) != len(frame.columns):
+                raise ValueError("The CSV contains duplicate column names. Rename the duplicate headers and try again.")
+            return frame.dropna(how="all")
+        except Exception as exc:
+            last_error = exc
+    raise ValueError(f"Could not parse the CSV: {last_error}")
+
+
+def _header_key(column: str) -> str:
+    text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", str(column).strip())
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def _date_format_info(values: pd.Series) -> Dict[str, Any]:
+    """Infer unambiguous numeric date ordering; flag DMY/MDY ambiguity."""
+    examples = [str(value).strip() for value in values.dropna().head(100) if str(value).strip()]
+    if not examples:
+        return {"guess": "auto", "ambiguous": False}
+    if all(re.match(r"^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}", value) for value in examples):
+        return {"guess": "iso", "ambiguous": False}
+
+    day_first = False
+    month_first = False
+    saw_numeric_date = False
+    for value in examples:
+        match = re.match(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(?:\D|$)", value)
+        if not match:
             continue
-    # Fallback with replace
-    return pd.read_csv(io.BytesIO(file_bytes), encoding="latin1", on_bad_lines="skip")
+        first, second = int(match.group(1)), int(match.group(2))
+        saw_numeric_date = True
+        day_first |= first > 12 and second <= 12
+        month_first |= second > 12 and first <= 12
+    if day_first and month_first:
+        return {"guess": "auto", "ambiguous": True}
+    if day_first:
+        return {"guess": "dayfirst", "ambiguous": False}
+    if month_first:
+        return {"guess": "monthfirst", "ambiguous": False}
+    return {"guess": "auto", "ambiguous": saw_numeric_date}
+
+
+def _parse_dates(values: pd.Series, date_format: str = "auto") -> pd.Series:
+    """Parse mixed date strings once per unique value to handle large exports."""
+    options = _date_format_info(values)
+    if options["ambiguous"] and date_format not in {"dayfirst", "monthfirst"}:
+        raise ValueError(
+            "The dates are ambiguous (for example 03/04/2025). Choose Day-first or Month-first in the upload form, or convert the dates to YYYY-MM-DD."
+        )
+    dayfirst = date_format == "dayfirst" or (date_format == "auto" and options["guess"] == "dayfirst")
+    text = values.astype("string").str.strip()
+    unique = text.dropna().unique()
+    parsed = {}
+    for value in unique:
+        try:
+            if re.fullmatch(r"\d{8}", str(value)):
+                parsed[value] = pd.to_datetime(str(value), format="%Y%m%d", errors="coerce")
+            elif re.fullmatch(r"\d+(?:\.0+)?", str(value)) and 20000 <= float(value) <= 80000:
+                parsed[value] = pd.Timestamp("1899-12-30") + pd.to_timedelta(float(value), unit="D")
+            else:
+                parsed[value] = pd.to_datetime(value, errors="coerce", dayfirst=dayfirst)
+        except (TypeError, ValueError, OverflowError):
+            parsed[value] = pd.NaT
+    return text.map(parsed)
+
+
+def _parse_numeric(values: pd.Series) -> pd.Series:
+    """Parse currency and common US/European thousands/decimal separators."""
+    def one(value):
+        if pd.isna(value):
+            return np.nan
+        if isinstance(value, (int, float, np.number)):
+            return float(value)
+        text = str(value).strip()
+        if not text:
+            return np.nan
+        negative = text.startswith("(") and text.endswith(")")
+        text = re.sub(r"[^0-9,\.\-+]", "", text)
+        if not text or text in {"-", "+", ".", ","}:
+            return np.nan
+        if "," in text and "." in text:
+            if text.rfind(",") > text.rfind("."):
+                text = text.replace(".", "").replace(",", ".")
+            else:
+                text = text.replace(",", "")
+        elif "," in text:
+            tail = len(text) - text.rfind(",") - 1
+            text = text.replace(",", ".") if tail in (1, 2) else text.replace(",", "")
+        elif text.count(".") > 1:
+            parts = text.split(".")
+            text = "".join(parts[:-1]) + "." + parts[-1]
+        try:
+            number = float(text)
+            return -abs(number) if negative else number
+        except ValueError:
+            return np.nan
+
+    return values.map(one).astype(float)
 
 
 def detect_columns(columns: List[str]) -> Dict[str, Optional[str]]:
@@ -42,46 +155,21 @@ def detect_columns(columns: List[str]) -> Dict[str, Optional[str]]:
         "category_col": None,
     }
 
-    # Regex patterns
-    date_patterns = [r"^date$", r"transaction.*date", r"order.*date", r"timestamp", r"created.*at", r"day", r"time"]
-    prod_patterns = [r"^product.*name$", r"^item.*name$", r"^product$", r"^item$", r"^sku$", r"^title$", r"^description$", r"^product.*id$"]
-    qty_patterns = [r"^quantity.*sold$", r"^units.*sold$", r"^qty$", r"^quantity$", r"^units$", r"^count$", r"^volume$", r"^sold$"]
-    price_patterns = [r"^unit.*price$", r"^price$", r"^amount$", r"^sales$", r"^total$", r"^rate$", r"^cost$"]
-    cat_patterns = [r"^category$", r"^department$", r"^dept$", r"^type$", r"^group$"]
+    normalized = {column: _header_key(column) for column in columns}
 
-    cols_lower = [str(c).strip().lower() for c in columns]
+    def pick(predicate):
+        return next((column for column in columns if predicate(normalized[column])), None)
 
-    def find_match(patterns):
-        for pattern in patterns:
-            for i, col in enumerate(cols_lower):
-                if re.search(pattern, col):
-                    return columns[i]
-        return None
-
-    col_map["date_col"] = find_match(date_patterns)
-    col_map["product_col"] = find_match(prod_patterns)
-    col_map["quantity_col"] = find_match(qty_patterns)
-    col_map["price_col"] = find_match(price_patterns)
-    col_map["category_col"] = find_match(cat_patterns)
-
-    # Fallbacks if strict pattern didn't catch
-    if not col_map["date_col"]:
-        for i, col in enumerate(cols_lower):
-            if "date" in col:
-                col_map["date_col"] = columns[i]
-                break
-
-    if not col_map["product_col"]:
-        for i, col in enumerate(cols_lower):
-            if any(k in col for k in ["item", "product", "sku", "name"]):
-                col_map["product_col"] = columns[i]
-                break
-
-    if not col_map["quantity_col"]:
-        for i, col in enumerate(cols_lower):
-            if any(k in col for k in ["qty", "quant", "sold", "unit", "count"]):
-                col_map["quantity_col"] = columns[i]
-                break
+    col_map["date_col"] = pick(lambda h: h in {"date", "day", "order date", "transaction date", "sales date", "invoice date", "created at", "date created", "timestamp", "transaction time"}
+                                or ("date" in h and any(word in h for word in ("order", "transaction", "created", "sale")))
+                                or "timestamp" in h)
+    col_map["product_col"] = pick(lambda h: h in {"product name", "item name", "product title", "item title", "product description", "description", "product", "item", "sku", "product id", "item id", "title"}
+                                   or h.endswith(" product name") or h.endswith(" item name") or h.endswith(" sku"))
+    col_map["quantity_col"] = pick(lambda h: h in {"quantity sold", "units sold", "qty sold", "quantity", "qty", "units", "sold", "items sold", "count", "number sold"}
+                                    or "quantity" in h or "qty" in h or "units sold" in h)
+    col_map["price_col"] = pick(lambda h: h in {"unit price", "price per unit", "price per item", "unit cost", "price", "total", "amount", "revenue", "sales amount", "net sales", "line total", "line amount"}
+                                 or "price per unit" in h or "price per item" in h or "unit price" in h or "line total" in h or "line amount" in h or "revenue" in h)
+    col_map["category_col"] = pick(lambda h: h in {"category", "department", "dept", "type", "group"})
 
     return col_map
 
@@ -93,6 +181,7 @@ def preview_csv_data(file_bytes: bytes) -> Dict[str, Any]:
     df.columns = columns
 
     detected = detect_columns(columns)
+    date_info = _date_format_info(df[detected["date_col"]]) if detected["date_col"] else {"guess": "auto", "ambiguous": False}
     preview_df = df.head(5).replace({np.nan: None})
 
     return {
@@ -100,14 +189,17 @@ def preview_csv_data(file_bytes: bytes) -> Dict[str, Any]:
         "total_rows_estimate": len(df),
         "columns": columns,
         "detected_mapping": detected,
-        "preview_rows": preview_df.to_dict(orient="records")
+        "preview_rows": preview_df.to_dict(orient="records"),
+        "date_format_guess": date_info["guess"],
+        "date_format_ambiguous": date_info["ambiguous"],
     }
 
 
 def process_pos_csv(
     file_bytes: bytes,
     mapping: Dict[str, str],
-    store_name: str = "My Uploaded Store"
+    store_name: str = "My Uploaded Store",
+    date_format: str = "auto",
 ) -> Dict[str, Any]:
     """
     Ingest arbitrary POS CSV:
@@ -133,9 +225,10 @@ def process_pos_csv(
     if not qty_col or qty_col not in raw_df.columns:
         raise ValueError(f"Quantity column '{qty_col}' not found in uploaded CSV.")
 
-    # 1. Parse Dates
-    raw_df["_clean_date"] = pd.to_datetime(raw_df[date_col], errors="coerce")
+    # 1. Parse dates and retain quality counts instead of silently accepting bad rows.
+    raw_df["_clean_date"] = _parse_dates(raw_df[date_col], date_format=date_format)
     valid_df = raw_df.dropna(subset=["_clean_date"]).copy()
+    invalid_date_rows = len(raw_df) - len(valid_df)
     if len(valid_df) == 0:
         raise ValueError("Could not parse any valid dates from the selected Date column.")
 
@@ -143,23 +236,45 @@ def process_pos_csv(
     valid_df["_clean_date"] = valid_df["_clean_date"].dt.normalize()
 
     # 2. Clean Product Names
-    valid_df["_clean_prod"] = valid_df[prod_col].astype(str).str.strip()
-    valid_df = valid_df[valid_df["_clean_prod"].str.len() > 0]
+    valid_df["_clean_prod"] = valid_df[prod_col].astype("string").str.strip()
+    invalid_product_rows = valid_df["_clean_prod"].isna() | valid_df["_clean_prod"].str.lower().isin(["", "nan", "none", "null"])
+    invalid_product_count = int(invalid_product_rows.sum())
+    valid_df = valid_df.loc[~invalid_product_rows].copy()
+    if valid_df.empty:
+        raise ValueError("No rows have both a valid date and a product value.")
 
-    # Assign stable Product IDs (P001, P002, etc.)
-    unique_prods = sorted(valid_df["_clean_prod"].unique())
+    # 3. Parse quantity strings; malformed values are excluded and counted, not changed to zero.
+    valid_df["_clean_qty"] = _parse_numeric(valid_df[qty_col])
+    invalid_quantity_rows = valid_df["_clean_qty"].isna()
+    invalid_quantity_count = int(invalid_quantity_rows.sum())
+    valid_df = valid_df.loc[~invalid_quantity_rows].copy()
+    if valid_df.empty:
+        raise ValueError("No valid numeric quantities were found in the selected Quantity column.")
+
+    # Assign stable Product IDs after invalid quantity rows are removed.
+    unique_prods = sorted(valid_df["_clean_prod"].astype(str).unique())
     prod_id_map = {name: f"P{i+1:03d}" for i, name in enumerate(unique_prods)}
     valid_df["product_id"] = valid_df["_clean_prod"].map(prod_id_map)
-    valid_df["product_name"] = valid_df["_clean_prod"]
+    valid_df["product_name"] = valid_df["_clean_prod"].astype(str)
 
-    # 3. Clean Quantity
-    valid_df["_clean_qty"] = pd.to_numeric(valid_df[qty_col], errors="coerce").fillna(0).clip(lower=0)
-
-    # 4. Clean Price if available
+    # 4. Parse prices; line totals are converted to per-unit prices for the catalog.
     if price_col and price_col in valid_df.columns:
-        valid_df["_clean_price"] = pd.to_numeric(valid_df[price_col], errors="coerce").fillna(0)
+        parsed_price = _parse_numeric(valid_df[price_col])
+        price_header = _header_key(price_col)
+        is_line_total = price_header in {"total", "amount", "line total", "sales amount", "revenue"} or any(
+            term in price_header for term in ("total", "amount", "revenue")
+        ) and "unit" not in price_header
+        if is_line_total:
+            valid_df["_clean_price"] = parsed_price / valid_df["_clean_qty"].replace(0, np.nan)
+        else:
+            valid_df["_clean_price"] = parsed_price
     else:
-        valid_df["_clean_price"] = 0.0
+        valid_df["_clean_price"] = np.nan
+    valid_df["_price_weight"] = np.where(
+        valid_df["_clean_price"].notna() & (valid_df["_clean_qty"] > 0),
+        valid_df["_clean_qty"], 0.0
+    )
+    valid_df["_price_value"] = valid_df["_clean_price"].fillna(0.0) * valid_df["_price_weight"]
 
     # 5. Aggregate multiple transactions on the same day for the same product
     agg_df = (
@@ -167,10 +282,19 @@ def process_pos_csv(
         .groupby(["_clean_date", "product_id", "product_name"], as_index=False)
         .agg(
             quantity_sold=("_clean_qty", "sum"),
-            unit_price=("_clean_price", "mean")
+            _price_value=("_price_value", "sum"),
+            _price_weight=("_price_weight", "sum"),
         )
         .rename(columns={"_clean_date": "date"})
     )
+    agg_df["unit_price"] = agg_df["_price_value"].div(agg_df["_price_weight"].replace(0, np.nan))
+    agg_df = agg_df.drop(columns=["_price_value", "_price_weight"])
+    # Returns offset same-day sales; demand cannot be negative.
+    agg_df["quantity_sold"] = agg_df["quantity_sold"].clip(lower=0)
+    net_zero_rows = int((agg_df["quantity_sold"] <= 0).sum())
+    agg_df = agg_df[agg_df["quantity_sold"] > 0].copy()
+    if agg_df.empty:
+        raise ValueError("No positive net sales remain after combining sales and returns.")
 
     # 6. Continuous Calendar Resampling (Crucial: Fill zero-sales days)
     min_date = agg_df["date"].min()
@@ -183,7 +307,7 @@ def process_pos_csv(
         sub_reindexed = sub.reindex(full_date_idx)
         sub_reindexed["product_id"] = prod_id
         sub_reindexed["product_name"] = prod_name
-        sub_reindexed["quantity_sold"] = sub_reindexed["quantity_sold"].fillna(0).astype(int)
+        sub_reindexed["quantity_sold"] = sub_reindexed["quantity_sold"].fillna(0).clip(lower=0).astype(float)
         
         # Fill price if available, else standard fallback
         avg_price = sub["unit_price"].replace(0, np.nan).mean()
@@ -259,6 +383,13 @@ def process_pos_csv(
         "num_products": len(unique_prods),
         "date_range": date_str,
         "total_sales_rows": len(daily_sales_df),
+        "import_quality": {
+            "input_rows": int(len(raw_df)),
+            "invalid_date_rows": int(invalid_date_rows),
+            "invalid_product_rows": invalid_product_count,
+            "invalid_quantity_rows": invalid_quantity_count,
+            "net_zero_or_return_only_days_removed": net_zero_rows,
+        },
         "forecast_summary": forecast_summary,
         "restock_summary": restock_summary
     }

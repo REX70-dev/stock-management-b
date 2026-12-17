@@ -22,7 +22,7 @@ def get_active_mode() -> Dict[str, Any]:
         "mode": "demo",
         "store_name": "Demo Store (Seasonal Retail)",
         "num_products": 8,
-        "date_range": "2024-01-01 to 2026-02-28",
+        "date_range": "2025-01-01 to 2026-08-31",
         "is_demo": True
     }
 
@@ -52,7 +52,7 @@ def set_active_mode(mode: str, metadata: Dict[str, Any] = None) -> Dict[str, Any
             "mode": "demo",
             "store_name": "Demo Store (Seasonal Retail)",
             "num_products": 8,
-            "date_range": "2024-01-01 to 2026-02-28",
+            "date_range": "2025-01-01 to 2026-08-31",
             "is_demo": True
         }
         # Copy demo files back to root DATA_DIR for compatibility
