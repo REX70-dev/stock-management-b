@@ -61,7 +61,13 @@ def _header_key(column: str) -> str:
 
 def _date_format_info(values: pd.Series) -> Dict[str, Any]:
     """Infer unambiguous numeric date ordering; flag DMY/MDY ambiguity."""
-    examples = [str(value).strip() for value in values.dropna().head(100) if str(value).strip()]
+    non_empty = values.dropna().astype(str).str.strip()
+    non_empty = non_empty[non_empty.ne("")]
+    if len(non_empty) > 1000:
+        sample_indexes = np.linspace(0, len(non_empty) - 1, num=1000, dtype=int)
+        examples = non_empty.iloc[sample_indexes].tolist()
+    else:
+        examples = non_empty.tolist()
     if not examples:
         return {"guess": "auto", "ambiguous": False}
     if all(re.match(r"^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}", value) for value in examples):
